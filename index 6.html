@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Monem & Afiya | 2 Years</title>
+    <style>
+        :root {
+            --purple-main: #6a11cb;
+            --pink-love: #ff4b2b;
+            --soft-white: #fdfbfb;
+        }
+
+        body, html {
+            margin: 0; padding: 0;
+            font-family: 'Georgia', serif;
+            scroll-behavior: smooth;
+            background: #0b031a; color: white;
+            overflow-x: hidden;
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            display: flex; flex-direction: column;
+            justify-content: center; align-items: center;
+            background: linear-gradient(135deg, #1a0a2e, #4a0e4e, #1a0a2e);
+            background-size: 400% 400%;
+            animation: gradientShift 10s ease infinite;
+            text-align: center;
+            position: relative;
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .hero h1 { font-size: clamp(2.5rem, 8vw, 4rem); margin: 0; }
+        
+        /* Countdown Style */
+        #timer {
+            margin-top: 20px;
+            font-size: 1.2rem;
+            letter-spacing: 2px;
+            background: rgba(255,255,255,0.1);
+            padding: 15px 25px;
+            border-radius: 50px;
+            backdrop-filter: blur(5px);
+        }
+
+        #music-btn {
+            position: fixed; top: 20px; right: 20px;
+            z-index: 1000; background: rgba(255,255,255,0.2);
+            border: 1px solid white; color: white;
+            padding: 12px 20px; border-radius: 30px; cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .gallery { padding: 100px 20px; max-width: 800px; margin: 0 auto; }
+
+        .memory-card {
+            background: rgba(255,255,255,0.05);
+            margin-bottom: 60px; border-radius: 20px;
+            overflow: hidden; border: 1px solid rgba(255,255,255,0.1);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+        }
+
+        .memory-card img { width: 100%; height: auto; display: block; }
+        .caption { padding: 30px; text-align: center; font-style: italic; font-size: 1.1rem; }
+
+        .letter {
+            background: var(--soft-white); color: #333;
+            padding: 100px 40px; text-align: center;
+        }
+
+        .letter-box {
+            max-width: 600px; margin: 0 auto;
+            border: 1px solid #eee; padding: 40px;
+            line-height: 2; box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            background: white; border-radius: 5px;
+        }
+
+        .floating-heart {
+            position: fixed; bottom: -50px;
+            font-size: 24px; animation: flyUp 5s linear infinite;
+            opacity: 0; pointer-events: none; z-index: 1;
+        }
+
+        @keyframes flyUp {
+            0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(-110vh) rotate(360deg); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <button id="music-btn" onclick="toggleMusic()">🎵 Play Romantic Music</button>
+    
+    <audio id="bg-music" loop>
+        <source src="https://www.bensound.com/bensound-music/bensound-love.mp3" type="audio/mpeg">
+    </audio>
+
+    <section class="hero">
+        <h1>Monem & Afiya</h1>
+        <p>Our Beautiful Journey</p>
+        <div id="timer">Loading our time...</div>
+    </section>
+
+    <section class="gallery">
+        <div class="memory-card">
+            <img src="https://ar.pinterest.com/pin/99360735526533501/.png"alt="Memory 1">
+            <div class="caption">"Happy 2nd Anniversary! 730 days of pure happiness."</div>
+        </div>
+
+        <div class="memory-card">
+            <img src="https://ar.pinterest.com/pin/399905641935229398/.png" alt="Memory 2">
+            <div class="caption">"Through every smile and every challenge, it's always been you."</div>
+        </div>
+    </section>
+
+    <section class="letter">
+        <div class="letter-box">
+            <h2 style="color: var(--purple-main);">My Dearest Afiya,</h2>
+            <p>Two years—730 days—of sharing life with you. They say time flies when you're happy, and with you, it has soared. From the quiet moments to the biggest laughs, you’ve turned every ordinary day into something extraordinary.</p>
+            <p>Thank you for being my partner, my best friend, and my home. Here’s to the beautiful two years we’ve completed and the infinite years ahead of us.</p>
+            <p><strong>Forever Yours, Monem</strong></p>
+        </div>
+    </section>
+
+    <script>
+        // Set the date you started (Example: March 5, 2024)
+        const startDate = new Date("March 5, 2024 00:00:00").getTime();
+
+        function updateTimer() {
+            const now = new Date().getTime();
+            const distance = now - startDate;
+
+            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+            document.getElementById("timer").innerHTML = days + "d " + hours + "h " + minutes + "m " + seconds + "s together";
+        }
+        setInterval(updateTimer, 1000);
+
+        function toggleMusic() {
+            const music = document.getElementById('bg-music');
+            const btn = document.getElementById('music-btn');
+            if (music.paused) {
+                music.play().catch(e => console.log("Music blocked by browser until user interaction."));
+                btn.innerHTML = "⏸ Pause Music";
+            } else {
+                music.pause();
+                btn.innerHTML = "🎵 Play Music";
+            }
+        }
+
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('floating-heart');
+            heart.innerHTML = '❤️';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animationDuration = (Math.random() * 2 + 3) + 's';
+            document.body.appendChild(heart);
+            setTimeout(() => heart.remove(), 5000);
+        }
+        setInterval(createHeart, 400);
+    </script>
+</body>
+</html>
